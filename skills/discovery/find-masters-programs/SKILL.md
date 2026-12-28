@@ -1,0 +1,35 @@
+---
+name: find-masters-programs
+description: Find verified full-time, on-campus master's programs across selected countries in search-only mode or assess eligibility using a candidate CV, transcript, GPA, and language results. Check official requirements, deadlines, tuition and official scholarships, and deliver a sourced Excel workbook with university coverage.
+---
+
+# Find master's programs
+
+## 1. Establish the mode and brief
+
+Offer two modes, reusing information already supplied:
+
+- **Search only:** named countries and confirmed fields are required; candidate CV, transcript, GPA, language results and private identity details are optional. Ask for intake, programme language, budget and fee category only as relevant search preferences. Verify official requirements and published fee categories but don't assess personal eligibility or rank by personal fit.
+- **Candidate assessment:** collect appropriate candidate evidence, including degree, transcript/prerequisite evidence, GPA and grading scale, language evidence, target intake and applicable fee category. Ask only for essential missing information; explicitly mark unresolved evidence. Confirm fields supplied by candidate or proposed based on CV.
+
+Read [brief, search sources and coverage](references/search-sources.md) before discovery. Do not upload candidate documents or identifiable details to external services.
+
+## 2. Search every recognized university
+
+Use live web research and official recognized institution directories. Build and maintain a university ledger; search every recognized university in the named countries, including public, private, technical and specialist institutions. Use confirmed fields, related subjects, multilingual synonyms, and verify programme identity, master's level, full-time/on-campus delivery, and relevance to fields. Search all inventoried institutions before calling coverage complete, even after finding the target of 50 programmes total. Include all distinct verified relevant programmes; preserve shortfall and any partial coverage honestly. Aggregators are discovery leads only.
+
+Deduplicate programme identities, intakes/tracks, and joint or separately awarded degrees according to the linked discovery reference. Do not count discontinued programmes. Retain relevant programmes with passed deadlines, budget flags or unmet requirements and distinguish relevance, eligibility, and application availability.
+
+## 3. Verify requirements, costs and funding
+
+Read [assessment rules](references/assessment.md). Compare official requirements against evidence only in assessment mode; evaluate academic and language criteria separately, document status, mandatory prerequisites and official grade equivalencies, and never estimate admission chances. Search-only reports published requirements and conditions without personal conclusions; mark candidate-only fields Not assessed (search-only).
+
+Record main application deadline for the stated intake/category, annual tuition with charging basis and original currency, budget flag where comparable, and verified university/government scholarships with official conditions and URLs. Keep historical dates and fees distinct from current rules. In assessment mode evaluate scholarship eligibility only against documented conditions and candidate evidence.
+
+## 4. Preserve progress and deliver
+
+Follow [workbook and progress contract](references/output-schema.md) and [shared structured JSON handoff](references/structured-handoff.md). Maintain checkpoints with institution ledger, evidence URLs/dates, identities, exclusion records, and next unsearched institution. Resume from the last successful checkpoint and recheck time-sensitive claims.
+
+Produce a populated Excel workbook with exactly three sheets: Programs, University Coverage, Candidate Profile & Brief. Keep existing columns and compatible order. Search-only labels its mode and makes candidate-specific fields unassessed. Rank by agreed priorities without numerical scoring or admission probabilities; in search-only rank topic relevance, not personal fit. If interrupted, deliver a clearly labelled partial workbook and coverage report.
+
+Before delivery read [validation checklist](references/validation.md). Reopen workbook, validate identity, coverage, eligibility labels, published dates, fees, scholarship claims, sources, and layout. Deliver a brief summary and download link only; do not contact institutions, submit or pay for applications.

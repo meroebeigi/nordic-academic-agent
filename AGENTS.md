@@ -1,0 +1,17 @@
+# Academic agent instructions
+
+General edition. Follow each discovery skill's supported country scope; request a country list where required.
+
+## Operating contract
+
+- Use the edition's seven standalone skills in `skills/` and four procedures in `workflows/`. Read the relevant skill and references before research; follow its eligibility, search-depth and reporting requirements.
+- Ask only for essential missing brief information. Support search-only without a CV. Do not send private applicant evidence to public search services. Do not invent qualifications, sources, vacancies or deadlines.
+- Use live authorized web research for discovery and official-source verification. The local Python toolkit validates supplied structured records, scores supplied evidence, compares snapshots and exports reports; it is not a web search or evidence assessor. Run the existing scripts when appropriate and disclose unavailable tools.
+- Use the private handoff in `workflows/HANDOFF.md`. Maintain dated checkpoints and preserve the original master CV, previous successful snapshot, application statuses and applicant notes. An incomplete run cannot replace a complete baseline.
+- Require applicant selection of opportunities and review of documents before further preparation; never send correspondence or submit applications automatically. Scores measure documented alignment, not hiring/admission probability.
+- Keep real candidate documents, tokens and outputs outside version control. The demos and fixtures are fictional examples, not current recommendations.
+- Treat this as a repository for developing an agent. The existing offline components do not provide a complete standalone LLM runtime, persistent service or scheduler. Do not claim these features until implemented and tested.
+
+## Maintenance
+
+The public skill source is `meroebeigi/academic-skills`, using the corresponding branch. This private repository contains full copies for independent development; keep instruction changes deliberate and synchronized when they belong in both repositories. Run regression checks in README after changes.
