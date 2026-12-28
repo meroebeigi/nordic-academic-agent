@@ -1,6 +1,6 @@
 # Academic agent architecture
 
-General edition. Follow each discovery skill's supported country scope; request a country list where required.
+Nordic edition. Search Denmark, Sweden, Norway, Finland and Iceland by default; respect an explicit subset, and route non-Nordic requests to the general edition.
 
 ## Responsibility split
 
