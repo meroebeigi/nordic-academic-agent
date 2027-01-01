@@ -211,3 +211,8 @@ I'm **Meroe Asgharbeigi**. Through **Apply to Scandinavia**, I've helped applica
 ## License
 
 A reuse license has yet to be selected.
+
+
+### Batch discovery reporting
+
+The new [version-3 reporting engine](tools/academic-discovery/REPORTING.md) builds individual PhD, postdoc, master's and supervisor workbooks plus CSV tables from reviewed assessments. It separates conditional/reference rows, reconciles duplicate/excluded counts, supports optional private repeat comparisons, and preserves existing workflow boundaries. See the reporting guide for input examples and remaining contract gaps.

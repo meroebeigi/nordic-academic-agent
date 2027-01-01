@@ -106,3 +106,8 @@ Example (fictional):
 - Priority is adaptive: values are reviewed 0–100 inputs, match is calculated from compatibility. Not-applicable criteria are explicitly removed; unknown values remain in coverage and produce provisional priority. Deadline/funding/authority/budget criterion derivation remains the responsibility of the reviewed evidence workflow, as do target counting across batches and per-run consistency of preference applicability. No priority for PhD, excluded or reference records.
 - `delivery` labels: shortlist, conditional, reference, excluded. `counts_toward_target` is a per-record/role flag, not a deduplicated batch count. The generic version-1 snapshot exporter is unchanged; assembling the new skill-specific workbooks, withholding excluded rows and producing aggregate reconciliation across a complete batch remain future integration work.
 - Run the provider-neutral workflow gate from the repository root with `python agent/stage_gate.py private-workflow-state.json`; see [agent architecture](../../agent/README.md).
+
+
+## Version-3 batch reports
+
+Run `python reporting.py INPUT.json NEW_OUTPUT_DIRECTORY` (optional `--previous PRIVATE_BASELINE.json`). See [REPORTING.md](REPORTING.md) for all four independent report types, the reviewed evidence contract, coverage and privacy rules, Excel/CSV outputs and limitations.
