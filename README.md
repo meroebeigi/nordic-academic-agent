@@ -242,3 +242,8 @@ The optional [local reasoning adapter](agent/REASONING.md) interprets academic r
 ### Live academic discovery connectors
 
 [Public discovery adapters](tools/academic-live/README.md) build skill-specific source plans, query Crossref/OpenAlex scholarly metadata, retrieve authorized public page/feed leads, track attempts and deduplicate results. All leads remain unverified until separately reviewed; reviewed public evidence can enter local RAG and partial reporting. Major platforms without a documented retrieval route remain manual. Live network smoke tests are pending; CI uses mocked transport.
+
+
+### Reproducible evaluation and benchmarking
+
+[The academic benchmark suite](tools/academic-benchmark/README.md) runs fictional gold-label assessment cases, document retrieval metrics, all four supervised search-only end-to-end integrations, citation integrity and approval/privacy tests. GitHub Actions publishes measured JSON/Markdown artifacts. Optional real-model and public API smoke runs are separate opt-in tests; the offline benchmark is not a real-world admissions or LLM accuracy estimate.
