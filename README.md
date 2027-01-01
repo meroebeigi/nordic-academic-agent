@@ -252,3 +252,8 @@ The optional [local reasoning adapter](agent/REASONING.md) interprets academic r
 ### Academic Atlas interactive dashboard
 
 The [local dashboard](dashboard/README.md) provides discovery sessions, a fictional demo, opportunity filters, private candidate and academic document indexes, reviewed application artifacts, approved tool execution, downloads and an offline benchmark snapshot. Launch `python dashboard/app.py --workspace /private/academic-atlas` from the repository root using a private path outside Git. It binds only to loopback; no public hosting or autonomous application actions. Visual browser testing remains pending.
+
+
+### Recurring opportunity monitoring and application tracking
+
+Academic Atlas now supports explicitly authorized public source monitoring, new unverified lead detection, local recurring worker ticks, persistent manual application statuses and 3/7/14/30-day deadline reminders. See the [private operation guide](dashboard/README.md#recurring-public-discovery-and-application-tracker). No live scheduler is installed, and public multi-user deployment remains out of scope.
