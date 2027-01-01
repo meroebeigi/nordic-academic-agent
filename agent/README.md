@@ -19,7 +19,8 @@ Nordic edition. Search Denmark, Sweden, Norway, Finland and Iceland by default; 
 - Implemented: [local LLM reasoning adapter](REASONING.md), validated research plans, citation checks and session-bound proposal staging. Optional in-process GGUF backend; actual model deployment/quality testing remains pending.
 - Implemented: [bounded live public discovery adapters](../tools/academic-live/README.md) and source plan, unverified lead ledger and reviewed public RAG handoff.
 - Implemented: [reproducible offline evaluation](../tools/academic-benchmark/README.md), retrieval metrics, policy gold labels and all four search-only workflow integrations. Optional real-model and live-API smoke tests remain opt-in.
-- Next: interactive supervised application, and actual model/network evaluation with reviewed representative cases.
+- Implemented: [Academic Atlas local dashboard](../dashboard/README.md), private session navigation, reviewed artifacts and supervised retrieval/reporting controls.
+- Next: local deployment/operation, model/network smoke testing and reviewed representative evaluation; secure production architecture requires separate review.
 
 Do not represent the repository as an independently running agent until these runtime components have been delivered.
 
