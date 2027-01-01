@@ -100,3 +100,8 @@ python -m unittest test_reasoning -v
 ```
 
 Offline tests check JSON strictness, clarification and edition routing, option allowlists, session-bound proposal staging, exact citation and quote validation, candidate isolation, unknown findings and local-adapter invocation contract. A real GGUF run remains an explicit deployment smoke test: choose a trusted model, start with fictional inputs, check its structured outputs and citation quality, and verify local hardware/context limits. Do not claim production LLM quality based on the scripted tests.
+
+
+## Dashboard integration
+
+The [Academic Atlas Research assistant](../dashboard/README.md#research-assistant-local-llm-and-supervised-multi-pass-rag) wraps this adapter with opt-in local inference, server-constructed tool choices, revision-bound proposals and multi-pass evidence review based on completed approved retrievals. It checks current indexed chunks and target-specific official URLs before calling the existing quote validator. No autonomous tool loop, external model or automatic writing approval is enabled.
