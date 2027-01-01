@@ -32,3 +32,4 @@ Thumbs.db
 *.db-shm
 *.db-journal
 local-models/
+*.gguf

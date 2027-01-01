@@ -226,3 +226,8 @@ The new [version-3 reporting engine](tools/academic-discovery/REPORTING.md) buil
 ### Supervised agent orchestration
 
 The [executable local controller](agent/ORCHESTRATION.md) adds persistent private checkpoint history, optimistic revisions, explicit target selection, artifact-bound review gates, and approved retrieval/report execution. It supports all four discovery workflows, recovery inspection and complete-baseline protection. It does not invoke a live LLM, perform web research or send/submit applications.
+
+
+### Local LLM reasoning and validated tool proposals
+
+The optional [local reasoning adapter](agent/REASONING.md) interprets academic requests, drafts structured research plans, selects from approved operator-prepared tool options, and validates quoted evidence against RAG citations. It stages proposals only; the existing human approval and execution steps remain separate. The GGUF runtime requires a user-provisioned trusted model and real-model smoke testing; CI uses scripted responses.
