@@ -241,3 +241,8 @@ The optional [local reasoning adapter](agent/REASONING.md) interprets academic r
 ### Reproducible evaluation and benchmarking
 
 [The academic benchmark suite](tools/academic-benchmark/README.md) runs fictional gold-label assessment cases, document retrieval metrics, all four supervised search-only end-to-end integrations, citation integrity and approval/privacy tests. GitHub Actions publishes measured JSON/Markdown artifacts. Optional real-model and public API smoke runs are separate opt-in tests; the offline benchmark is not a real-world admissions or LLM accuracy estimate.
+
+
+### Academic Atlas interactive dashboard
+
+The [local dashboard](dashboard/README.md) provides discovery sessions, a fictional demo, opportunity filters, private candidate and academic document indexes, reviewed application artifacts, approved tool execution, downloads and an offline benchmark snapshot. Launch `python dashboard/app.py --workspace /private/academic-atlas` from the repository root using a private path outside Git. It binds only to loopback; no public hosting or autonomous application actions. Visual browser testing remains pending.

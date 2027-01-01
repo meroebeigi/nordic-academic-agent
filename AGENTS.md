@@ -16,6 +16,10 @@ General edition. Follow each discovery skill's supported country scope; request 
 - Keep real candidate documents, tokens and outputs outside version control. The demos and fixtures are fictional examples, not current recommendations.
 - Treat this as a repository for developing an agent. The existing offline components do not provide a complete standalone LLM runtime, persistent service or scheduler. Do not claim these features until implemented and tested.
 
+## Local dashboard
+
+Use `dashboard/` as a single-operator loopback interface. Keep workspace outside Git, never expose it publicly, and preserve explicit review, provenance and approval gates. Its fictional demos are not current opportunities. No hosted candidate data, automatic generation, sending or submission.
+
 ## Evaluation
 
 Use `tools/academic-benchmark/` for the fictional offline benchmark. Distinguish deterministic policy correctness, retrieval metrics, citation integrity and search-only integration from real-world eligibility inference, live coverage and model semantic accuracy. Never publish real candidate evidence or inflate benchmark results; do not silently change the gold cases to conceal regressions.

@@ -66,5 +66,11 @@ jobs:
           name: academic-benchmark-${{ github.ref_name }}
           path: ${{ runner.temp }}/academic-benchmark/
           if-no-files-found: warn
+      - name: Run local dashboard integration and HTTP boundary tests
+        working-directory: dashboard
+        run: python -m unittest -v
+      - name: Check dashboard JavaScript syntax
+        working-directory: dashboard
+        run: node --check static/app.js
       - name: Run tests and verify the published report
         run: python -m unittest -v
