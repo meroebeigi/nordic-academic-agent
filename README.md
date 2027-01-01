@@ -231,3 +231,8 @@ The [executable local controller](agent/ORCHESTRATION.md) adds persistent privat
 ### Local LLM reasoning and validated tool proposals
 
 The optional [local reasoning adapter](agent/REASONING.md) interprets academic requests, drafts structured research plans, selects from approved operator-prepared tool options, and validates quoted evidence against RAG citations. It stages proposals only; the existing human approval and execution steps remain separate. The GGUF runtime requires a user-provisioned trusted model and real-model smoke testing; CI uses scripted responses.
+
+
+### Live academic discovery connectors
+
+[Public discovery adapters](tools/academic-live/README.md) build skill-specific source plans, query Crossref/OpenAlex scholarly metadata, retrieve authorized public page/feed leads, track attempts and deduplicate results. All leads remain unverified until separately reviewed; reviewed public evidence can enter local RAG and partial reporting. Major platforms without a documented retrieval route remain manual. Live network smoke tests are pending; CI uses mocked transport.
