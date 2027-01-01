@@ -1,10 +1,30 @@
-# Four independent academic workflows
+# Academic workflows
 
-Install the workflow and its named companion standalone skills. Each uses the [private handoff and review gates](HANDOFF.md); search-only is available for discovery and applicant selection precedes application documents or correspondence.
+A workflow coordinates two or more standalone skills. Each can run independently. Install or provide the workflow and its named companion skills; no bundled Python scripts or separate agent are required. Follow the [private handoff and review gates](HANDOFF.md).
 
-- [Master's programmes and application documents](find-masters-and-prepare-application/SKILL.md)
-- [Academic supervisors and outreach drafts](academic-application-workflow/SKILL.md)
-- [PhD positions and application documents](find-positions-and-tailor-cv/SKILL.md)
-- [Postdoc positions and application documents](find-postdocs-and-prepare-application/SKILL.md)
+| Workflow | Companion standalone skills | Output |
+| --- | --- | --- |
+| [PhD vacancy and application](find-positions-and-tailor-cv/SKILL.md) | [PhD finder](../skills/discovery/find-phd-positions/SKILL.md), [CV](../skills/applications/tailor-resume/SKILL.md), [motivation letter](../skills/applications/write-motivation-letter/SKILL.md) | Verified shortlist and available documents for applicant-selected roles; route actual letter type |
+| [Postdoc vacancy and application](find-postdocs-and-prepare-application/SKILL.md) | [Postdoc finder](../skills/discovery/find-postdoc-positions/SKILL.md), [CV](../skills/applications/tailor-resume/SKILL.md), [motivation letter](../skills/applications/write-motivation-letter/SKILL.md) | Verified postdoc shortlist (conditional opportunities separate) and target-specific CV; route requested letter (cover-letter skill planned) |
+| [Master's programme and application](find-masters-and-prepare-application/SKILL.md) | [Master's finder](../skills/discovery/find-masters-programs/SKILL.md), [CV](../skills/applications/tailor-resume/SKILL.md), [motivation letter](../skills/applications/write-motivation-letter/SKILL.md) | Comprehensive verified programme shortlist (conditional separated), Excel/CSV and selected application documents; route actual letter type |
+| [Supervisor discovery and outreach](academic-application-workflow/SKILL.md) | [Supervisor finder](../skills/discovery/find-academic-supervisors/SKILL.md), [CV](../skills/applications/tailor-resume/SKILL.md) when needed, [outreach](../skills/outreach/draft-phd-supervisor-emails/SKILL.md) | Combined verified PhD supervisor/postdoc host shortlist, Excel/CSV and user-controlled tracker; personalized PhD email drafts for selected eligible PhD recipients only |
 
-The original names `academic-application-workflow` and `find-positions-and-tailor-cv` remain available; the latter now explicitly routes postdocs to the separate postdoctoral workflow. [Standalone skills](../skills/README.md) and the [LaTeX CV template](../skills/applications/tailor-resume/assets/academic-cv.tex) remain independently usable. No workflow sends messages or submits applications.
+## How each workflow runs
+
+1. **Brief:** confirm relevant requirements, academic level, topics, geographic scope and search mode.
+2. **Discovery or verification:** search live sources or verify the applicant's existing targets. Deliver evidence, coverage and unresolved requirements.
+3. **Selection:** the applicant chooses specific opportunities or researchers. Recheck current status and mandatory criteria where relevant.
+4. **Preparation:** load appropriate companion skills, collect authentic evidence and prepare separate target-specific drafts. Identify actual requested document with [document-type identification](../skills/applications/write-motivation-letter/references/document-type-identification.md); use the motivation-letter skill only for motivation letters. `write-statement-of-purpose` and `write-academic-cover-letter` are separate planned skills. If the required skill is unavailable, stop that stage, explain and preserve completed documents; no surrogate letter. For genuine motivation letters verify publications, conduct motivation interview, discuss gaps and require explicit narrative and scientific connection approval before drafting.
+5. **Review and handoff:** inspect deliverables, label gaps, preserve the master CV and private checkpoints. For each selected academic target, the CV skill delivers independent editable/rendered CV versions (official format or Word/PDF default) and a separate comprehensive candidate/requirement assessment, skills gaps, change log and development roadmap; the mandatory opening Professional Summary uses only supported facts unless an official template prohibits it. For genuine motivation letters also deliver a separate comprehensive assessment/source and revision report with quality/coverage and actual review status. Never send or submit.
+
+This is the general edition. Choose countries supported by each discovery skill (all four discovery skills: European countries).
+
+### Example
+
+```text
+Use find-positions-and-tailor-cv with my research interests and CV. Search my selected European countries for relevant PhD positions. Return the shortlist first, and wait for me to choose roles before tailoring any application documents.
+```
+
+A recurring search is optional, not part of a default application workflow. Supervisor discovery supports a continuous user-owned relationship tracker across requested updates; it does not start background monitoring or contact anyone. Postdoctoral host discovery ends at the shortlist/tracker in this workflow; the existing email skill is PhD-specific. Use the same search brief and preserve private dated records for comparison; incomplete searches must not replace the last successful baseline.
+
+[View standalone skills and prompts](../skills/README.md) · [Back to project overview](../README.md)
