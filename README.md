@@ -21,7 +21,7 @@ This public repository contains the complete academic agent development workspac
 
 ## Upstream synchronization
 
-The `skills/` and `workflows/` instructions match [academic-skills @ main](https://github.com/meroebeigi/academic-skills/tree/7df1085d6086e62531a258c1e050c6f92a0ce4f8). The agent repository additionally retains its existing Python scoring scripts, tests, tooling and demos. Updated skill and workflow specifications do not by themselves implement new automation or guarantee the current Python schemas cover all new outputs.
+The `skills/` and `workflows/` instructions match [academic-skills @ main](https://github.com/meroebeigi/academic-skills/tree/7df1085d6086e62531a258c1e050c6f92a0ce4f8). The agent repository additionally retains its existing Python scoring scripts, tests, tooling and demos. The deterministic compatibility and priority models, private v2 assessment contract, and workflow stage gates now implement an initial subset of the updated specifications. Batch-level report schemas, full skill-specific exports, live provider integrations and persistent run orchestration are still in development.
 
 ## How the project works
 
@@ -137,7 +137,7 @@ See the [workflow handoff contract](workflows/HANDOFF.md) for stage gates, appli
 
 ### Python toolkit and repeated discovery
 
-Use the [academic discovery toolkit](tools/academic-discovery/README.md) for all four discovery types. AI-assisted research verifies source evidence; Python validates supplied JSON, normalizes duplicates, calculates documented PhD/postdoc scores, exports Excel/CSV, and compares snapshots. It does not scrape websites or independently verify evidence.
+Use the [academic discovery toolkit](tools/academic-discovery/README.md) for all four discovery types. AI-assisted research verifies source evidence; Python validates supplied JSON, normalizes duplicates, calculates documented compatibility models for all four discovery types and adaptive priority where defined, exports Excel/CSV, and compares snapshots. It does not scrape websites or independently verify evidence.
 
 ```sh
 python -m pip install -r tools/academic-discovery/requirements.txt
@@ -166,7 +166,8 @@ The [demo folder](demo/README.md) contains worked examples of programme discover
 
 - Seven standalone skills, with modular instructions, detailed evidence and output references.
 - Four independent workflows with private selection, application document and review gates.
-- Shared deterministic Python toolkit for validation, scoring, normalization, exports and comparisons across four discovery types; legacy PhD tracker preserved.
+- Shared deterministic Python toolkit for validation, current compatibility scoring, adaptive priority, normalization, legacy exports and comparisons across four discovery types; legacy PhD tracker preserved.
+- Provider-neutral workflow stage gates and versioned private assessment schema. See [agent architecture](agent/README.md) and [toolkit documentation](tools/academic-discovery/README.md). The full updated report and autonomous runtime are not yet implemented.
 - Offline fixtures are explicitly fictional. The [dated live smoke test notes](demo/live-smoke-2026-12-26.md) demonstrate limited public-source verification and are not current opportunity lists or personal recommendations.
 
 Run the offline checks from the repository root:

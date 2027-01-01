@@ -13,6 +13,32 @@ General edition. Follow each discovery skill's supported country scope; request 
 ## Implementation status
 
 - Migrated: complete skill and workflow copies, institutional references, Python scoring, processing and tracker, demo files, regression tests and CI.
-- Next: define the executable agent entry point, model/search adapters, run state, error handling, private storage, and integration tests. Choose a runtime/provider explicitly before adding dependencies.
+- Implemented: deterministic compatibility/priority policy and private assessment schema (all four discovery types), plus provider-neutral workflow stage gates in `stage_gate.py`.
+- Next: batch-level shortlist/export reconciliation, persistent private checkpoints, executable agent orchestration, live model/search adapters and integration tests. Choose a runtime/provider explicitly before adding dependencies.
 
 Do not represent the repository as an independently running agent until these runtime components have been delivered.
+
+## Workflow gate (offline)
+
+Run `python agent/stage_gate.py private-workflow-state.json` from the repository root for a read-only routing decision. It does not research, draft, contact, submit or persist state. The caller must provide truthful reviewed flags, evidence and explicit selections.
+
+Example input (fictional):
+
+```json
+{
+  "schema_version": 1,
+  "type": "phd",
+  "brief_confirmed": true,
+  "discovery_reviewed": true,
+  "candidate_evidence_ready": true,
+  "selected_ids": ["fictional-A"],
+  "records": [
+    {"id": "fictional-A", "delivery": "shortlist", "reverified": true,
+     "availability": "open", "eligibility": "eligible",
+     "assistance_policy": "permitted", "cv_complete": true,
+     "document_type": "motivation_letter", "narrative_approved": false}
+  ]
+}
+```
+
+This returns a candidate-approval gate for the selected target, with sending/submission always disabled. Planned SOP/cover-letter skills block their own document stage; unresolved policy, closed/excluded targets, missing explicit selection and unresolved eligibility are not submission-ready. PhD outreach requires verified current appropriate PhD roles and confirmed inquiry; postdoc hosts never route to the PhD outreach skill. Actual target verification, permission interpretation, candidate approval, QA, private checkpoints and generation are external to this pure gate.

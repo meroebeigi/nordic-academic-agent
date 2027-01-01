@@ -106,7 +106,7 @@ class DiscoveryTests(unittest.TestCase):
         phd = d.score("phd", evidence, {"cv": "fictional"}, "eligible")
         postdoc = d.score("postdoc", {"research": 1, "doctoral": 1, "technical": 1}, {"cv": "fictional"}, "eligible")
         self.assertEqual(phd["coverage"], 75)
-        self.assertEqual(postdoc["coverage"], 65)
+        self.assertEqual(postdoc["coverage"], 55)
         self.assertIsNone(phd["score"])
         self.assertEqual(phd["provisional_score"], 100)
         all_known = dict.fromkeys(d.WEIGHTS["postdoc"], 1)

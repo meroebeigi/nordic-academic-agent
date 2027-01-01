@@ -13,11 +13,10 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from assessment import MODELS, assess, compatibility
+
 TYPES = {"phd", "postdoc", "masters", "supervisor"}
-WEIGHTS = {
-    "phd": {"research": 30, "academic": 25, "technical": 20, "experience": 15, "other": 10},
-    "postdoc": {"research": 30, "technical": 25, "outputs": 25, "doctoral": 10, "other": 10},
-}
+WEIGHTS = {kind: MODELS[kind]["default"] for kind in ("phd", "postdoc")}
 ELIGIBILITY = {"eligible", "ineligible", "unknown", "not_assessed"}
 CORE = ("id", "type", "title", "institution", "country", "official_url", "verified_on",
         "status", "sources", "deadline", "metadata", "applicant_notes", "coverage")
@@ -222,35 +221,30 @@ def compare(previous, current):
     report["baseline_ready"] = current["complete"]
     return report, merged if current["complete"] else None
 
-def score(kind, evidence, candidate_evidence, mandatory_eligibility):
-    if kind not in WEIGHTS:
-        raise ValueError("personal weighted scoring is supported only for phd and postdoc")
+def score(kind, evidence, candidate_evidence, mandatory_eligibility, model=None):
+    """Legacy scoring API. Use assess for explicit verification and delivery decisions."""
     if mandatory_eligibility not in ELIGIBILITY:
         raise ValueError("mandatory_eligibility must be eligible/ineligible/unknown/not_assessed")
-    if not isinstance(evidence, dict) or set(evidence) - set(WEIGHTS[kind]):
-        raise ValueError("evidence must be an object with known rubric criteria")
+    result, raw = compatibility(kind, evidence, model)
     if not candidate_evidence:
-        if any(v is not None for v in evidence.values()):
+        if result["coverage"]:
             raise ValueError("candidate evidence required before personal scoring")
         return {"score": None, "provisional_score": None, "coverage": 0,
                 "mandatory_eligibility": "not_assessed", "recommendation": "not_assessed"}
-    known = [(w, evidence.get(k)) for k, w in WEIGHTS[kind].items() if evidence.get(k) is not None]
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1 for w, v in known):
-        raise ValueError("rubric alignments must be between 0 and 1 or null")
-    coverage = sum(w for w, v in known)
-    value = round(100 * sum(w * v for w, v in known) / coverage, 2) if coverage else None
-    definitive = value if coverage >= 80 else None
+    value, coverage = result["score"], result["coverage"]
     if mandatory_eligibility == "ineligible":
         recommendation = "ineligible"
+    elif kind == "phd" and mandatory_eligibility != "eligible":
+        recommendation = "eligibility_unconfirmed"
     elif coverage < 80:
         recommendation = "insufficient_evidence"
-    elif definitive < 60:
+    elif (value if kind == "phd" else raw) < 60:
         recommendation = "below_threshold"
     elif mandatory_eligibility != "eligible":
         recommendation = "eligibility_unconfirmed"
     else:
         recommendation = "recommended"
-    return {"score": definitive, "provisional_score": value if coverage < 80 else None,
+    return {"score": value, "provisional_score": result["provisional_score"],
             "coverage": coverage, "mandatory_eligibility": mandatory_eligibility,
             "recommendation": recommendation}
 
@@ -355,9 +349,10 @@ def main(argv=None):
     p.add_argument("current", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--baseline-out", type=Path)
-    p = sub.add_parser("score")
-    p.add_argument("assessment", type=Path)
-    p.add_argument("--out", type=Path, required=True)
+    for command in ("score", "assess"):
+        p = sub.add_parser(command)
+        p.add_argument("assessment", type=Path)
+        p.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "validate":
@@ -379,10 +374,12 @@ def main(argv=None):
                     print("Partial/conflicting snapshot: baseline not written.", file=sys.stderr)
                     return 2
                 write_json(args.baseline_out, baseline)
+        elif args.command == "assess":
+            write_json(args.out, assess(read_json(args.assessment)))
         else:
             a = read_json(args.assessment)
             write_json(args.out, score(a["type"], a["evidence"], a.get("candidate_evidence"),
-                                      a.get("mandatory_eligibility", "not_assessed")))
+                                      a.get("mandatory_eligibility", "not_assessed"), a.get("model")))
     except (ValueError, KeyError, TypeError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
