@@ -1,7 +1,9 @@
 """Deterministic scoring of AI-assessed evidence; not recruitment odds."""
-WEIGHTS = {'research':30,'technical':25,'outputs':25,'doctoral':10,'other':10}
+WEIGHTS = {'research':25,'technical':20,'outputs':35,'doctoral':10,'other':10}
 
 def score(evidence, minimum_coverage=80):
+    if not isinstance(evidence, dict) or set(evidence) - set(WEIGHTS):
+        raise ValueError('Unknown scoring criterion')
     known = [(w,evidence.get(k)) for k,w in WEIGHTS.items() if evidence.get(k) is not None]
     if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not 0 <= v <= 1 for w,v in known):
         raise ValueError('Alignment must be between 0 and 1 or null')

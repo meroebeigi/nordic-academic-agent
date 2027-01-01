@@ -2,9 +2,9 @@ name: Academic skills and discovery tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, nordic-academic-skills]
   pull_request:
-    branches: [main]
+    branches: [main, nordic-academic-skills]
   workflow_dispatch:
 
 permissions:

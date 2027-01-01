@@ -73,6 +73,36 @@ See [snapshot.schema.json](snapshot.schema.json) for the structural contract. Th
 }
 ```
 
-For PhD, weights are research 30, academic 25, technical 20, experience 15, other 10. For postdoc: research alignment 30, technical methods 25, research outputs and independence (`outputs`) 25, doctoral background (`doctoral`) 10, other requirements 10. Supply AI-reviewed alignment values between 0 and 1, or null where evidence is missing. Keep criterion-specific evidence and rationale privately; the script calculates, does not assess evidence. No personal score without candidate evidence. Evidence coverage is the sum of weights for assessed criteria. Weighted score divides the known weighted alignments by known weight, multiplied by 100. Minimum evidence coverage is 80%; otherwise only a provisional score is returned. A definitive score at least 60 plus confirmed eligibility is required for recommendation. Eligibility is independent and can be `eligible`, `ineligible`, `unknown`, or `not_assessed`. For master's and supervisors, use their distinct qualitative/eligibility methods; this tool does not invent a numeric rubric.
+The legacy score command supports all four discovery types with the current compatibility rubrics. For PhD and postdoc the default model applies. For master's use balanced, academic-focused, career-transition or research-oriented; for supervisors explicitly select phd or postdoc. Postdoc weights are outputs 35, research 25, technical 20, doctoral 10 and other 10. The legacy command does not classify verified deliverables; use the v2 assessment command below for explicit eligibility, verification and availability gates.
 
 The output of this calculation measures evidence alignment, not an admission or hiring probability.
+
+## Evidence-reviewed assessment v2
+
+The existing snapshot version 1 stays backward compatible; the separate [assessment contract](assessment.schema.json) is version 2. Run `python discovery.py assess private-assessment.json --out private-result.json`. Results are private working records; never publish an excluded row or its evidence. This evaluates reviewed values, not the underlying applicant or live official facts.
+
+Example (fictional):
+
+```json
+{
+  "schema_version": 2,
+  "id": "fictional-programme",
+  "type": "masters",
+  "mode": "candidate_assessment",
+  "verified": true,
+  "hard_filters_met": true,
+  "relevant": true,
+  "availability": "open",
+  "eligibility": "eligible",
+  "candidate_evidence": "private:reviewed-profile",
+  "model": "balanced",
+  "evidence": {"academic": 0.8, "curriculum": 1, "career": 0.6, "technical": 0.8},
+  "priority": {"values": {"deadline": 100}, "not_applicable": ["affordability", "scholarship", "country"]}
+}
+```
+
+- `score` and `assess` calculate the current PhD, postdoc, master's and role-specific supervisor weights. A missing alignment is null; documented zero contributes to coverage. Definitive scores require 80% coverage; minimum fit is 60 (PhD compares displayed rounding; other types compare unrounded). Supervisor role model must be explicit; a higher supervisor threshold may be provided.
+- `assess` requires explicit verification, relevance and hard-filter evidence. Search-only never computes personal scores. Conditional postdoc/master's opportunities are separate; closed master's intakes are references, not submission-ready. Supervisor results are role-specific; callers must consolidate unique researcher IDs, preserve authority and recruitment restrictions, and rank separately.
+- Priority is adaptive: values are reviewed 0–100 inputs, match is calculated from compatibility. Not-applicable criteria are explicitly removed; unknown values remain in coverage and produce provisional priority. Deadline/funding/authority/budget criterion derivation remains the responsibility of the reviewed evidence workflow, as do target counting across batches and per-run consistency of preference applicability. No priority for PhD, excluded or reference records.
+- `delivery` labels: shortlist, conditional, reference, excluded. `counts_toward_target` is a per-record/role flag, not a deduplicated batch count. The generic version-1 snapshot exporter is unchanged; assembling the new skill-specific workbooks, withholding excluded rows and producing aggregate reconciliation across a complete batch remain future integration work.
+- Run the provider-neutral workflow gate from the repository root with `python agent/stage_gate.py private-workflow-state.json`; see [agent architecture](../../agent/README.md).

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private evidence-reviewed assessment v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "type",
+    "mode",
+    "verified",
+    "hard_filters_met",
+    "relevant",
+    "availability"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "phd",
+        "postdoc",
+        "masters",
+        "supervisor"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "search_only",
+        "candidate_assessment"
+      ]
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "hard_filters_met": {
+      "type": "boolean"
+    },
+    "relevant": {
+      "type": "boolean"
+    },
+    "availability": {
+      "enum": [
+        "open",
+        "rolling",
+        "upcoming",
+        "not_announced",
+        "closed",
+        "current",
+        "unknown"
+      ]
+    },
+    "eligibility": {
+      "enum": [
+        "eligible",
+        "ineligible",
+        "unknown",
+        "conditional",
+        "not_assessed"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "candidate_evidence": {
+      "description": "Private nonempty evidence locator (not raw CV text)",
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "minimum_match": {
+      "type": "number",
+      "minimum": 60,
+      "maximum": 100
+    },
+    "do_not_contact": {
+      "type": "boolean"
+    },
+    "priority": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "not_applicable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "candidate_assessment"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "candidate_evidence",
+          "evidence",
+          "eligibility"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "search_only"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "candidate_evidence"
+              ]
+            },
+            {
+              "required": [
+                "evidence"
+              ]
+            },
+            {
+              "required": [
+                "priority"
+              ]
+            },
+            {
+              "required": [
+                "minimum_match"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "supervisor"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "enum": [
+              "phd",
+              "postdoc"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
