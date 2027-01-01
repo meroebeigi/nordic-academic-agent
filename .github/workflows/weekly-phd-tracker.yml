@@ -53,5 +53,18 @@ jobs:
       - name: Run discovery connector tests (mocked network)
         working-directory: tools/academic-live
         run: python -m unittest -v
+      - name: Run benchmark metric tests
+        working-directory: tools/academic-benchmark
+        run: python -m unittest -v
+      - name: Run reproducible offline agent benchmark
+        working-directory: tools/academic-benchmark
+        run: python benchmark.py --output "$RUNNER_TEMP/academic-benchmark"
+      - name: Upload aggregate benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academic-benchmark-${{ github.ref_name }}
+          path: ${{ runner.temp }}/academic-benchmark/
+          if-no-files-found: warn
       - name: Run tests and verify the published report
         run: python -m unittest -v

@@ -1,0 +1,903 @@
+{
+  "schema_version": 1,
+  "description": "Fictional, author-labelled deterministic policy and retrieval smoke cases; not real candidate or vacancy data.",
+  "assessment_cases": [
+    {
+      "id": "phd-qualifying",
+      "input": {
+        "schema_version": 2,
+        "type": "phd",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "research": 0.8,
+          "academic": 0.8,
+          "technical": 0.8,
+          "experience": 0.8,
+          "other": 0.8
+        },
+        "id": "phd-qualifying"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "qualifying",
+        "counts_toward_target": true,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "phd-unverified",
+      "input": {
+        "schema_version": 2,
+        "type": "phd",
+        "mode": "candidate_assessment",
+        "verified": false,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "research": 0.8,
+          "academic": 0.8,
+          "technical": 0.8,
+          "experience": 0.8,
+          "other": 0.8
+        },
+        "id": "phd-unverified"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "unverified",
+        "counts_toward_target": false
+      }
+    },
+    {
+      "id": "phd-ineligible",
+      "input": {
+        "schema_version": 2,
+        "type": "phd",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "ineligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "research": 0.8,
+          "academic": 0.8,
+          "technical": 0.8,
+          "experience": 0.8,
+          "other": 0.8
+        },
+        "id": "phd-ineligible"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "ineligible",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "phd-below",
+      "input": {
+        "schema_version": 2,
+        "type": "phd",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "research": 0.5,
+          "academic": 0.5,
+          "technical": 0.5,
+          "experience": 0.5,
+          "other": 0.5
+        },
+        "id": "phd-below"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "below_threshold",
+        "counts_toward_target": false,
+        "score": 50,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "phd-insufficient",
+      "input": {
+        "schema_version": 2,
+        "type": "phd",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "research": 1
+        },
+        "id": "phd-insufficient"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "insufficient_evidence",
+        "counts_toward_target": false,
+        "score": null,
+        "coverage": 30
+      }
+    },
+    {
+      "id": "phd-unknown",
+      "input": {
+        "schema_version": 2,
+        "type": "phd",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "unknown",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "research": 0.8,
+          "academic": 0.8,
+          "technical": 0.8,
+          "experience": 0.8,
+          "other": 0.8
+        },
+        "id": "phd-unknown"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "eligibility_unconfirmed",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "phd-search-only",
+      "input": {
+        "schema_version": 2,
+        "id": "phd-search-only",
+        "type": "phd",
+        "mode": "search_only",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "verified_relevant",
+        "counts_toward_target": true
+      }
+    },
+    {
+      "id": "postdoc-qualifying",
+      "input": {
+        "schema_version": 2,
+        "type": "postdoc",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "outputs": 0.8,
+          "research": 0.8,
+          "technical": 0.8,
+          "doctoral": 0.8,
+          "other": 0.8
+        },
+        "id": "postdoc-qualifying"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "qualifying",
+        "counts_toward_target": true,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "postdoc-unverified",
+      "input": {
+        "schema_version": 2,
+        "type": "postdoc",
+        "mode": "candidate_assessment",
+        "verified": false,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "outputs": 0.8,
+          "research": 0.8,
+          "technical": 0.8,
+          "doctoral": 0.8,
+          "other": 0.8
+        },
+        "id": "postdoc-unverified"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "unverified",
+        "counts_toward_target": false
+      }
+    },
+    {
+      "id": "postdoc-ineligible",
+      "input": {
+        "schema_version": 2,
+        "type": "postdoc",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "ineligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "outputs": 0.8,
+          "research": 0.8,
+          "technical": 0.8,
+          "doctoral": 0.8,
+          "other": 0.8
+        },
+        "id": "postdoc-ineligible"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "ineligible",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "postdoc-below",
+      "input": {
+        "schema_version": 2,
+        "type": "postdoc",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "outputs": 0.5,
+          "research": 0.5,
+          "technical": 0.5,
+          "doctoral": 0.5,
+          "other": 0.5
+        },
+        "id": "postdoc-below"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "below_threshold",
+        "counts_toward_target": false,
+        "score": 50,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "postdoc-insufficient",
+      "input": {
+        "schema_version": 2,
+        "type": "postdoc",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "outputs": 1
+        },
+        "id": "postdoc-insufficient"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "insufficient_evidence",
+        "counts_toward_target": false,
+        "score": null,
+        "coverage": 35
+      }
+    },
+    {
+      "id": "postdoc-conditional",
+      "input": {
+        "schema_version": 2,
+        "type": "postdoc",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "unknown",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "outputs": 0.8,
+          "research": 0.8,
+          "technical": 0.8,
+          "doctoral": 0.8,
+          "other": 0.8
+        },
+        "id": "postdoc-conditional"
+      },
+      "expected": {
+        "delivery": "conditional",
+        "reason": "conditional_eligibility",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "postdoc-search-only",
+      "input": {
+        "schema_version": 2,
+        "id": "postdoc-search-only",
+        "type": "postdoc",
+        "mode": "search_only",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "verified_relevant",
+        "counts_toward_target": true
+      }
+    },
+    {
+      "id": "masters-qualifying",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 0.8,
+          "curriculum": 0.8,
+          "career": 0.8,
+          "technical": 0.8,
+          "experience": 0.8
+        },
+        "id": "masters-qualifying"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "qualifying",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "masters-unverified",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": false,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 0.8,
+          "curriculum": 0.8,
+          "career": 0.8,
+          "technical": 0.8,
+          "experience": 0.8
+        },
+        "id": "masters-unverified"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "unverified",
+        "counts_toward_target": false
+      }
+    },
+    {
+      "id": "masters-ineligible",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "ineligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 0.8,
+          "curriculum": 0.8,
+          "career": 0.8,
+          "technical": 0.8,
+          "experience": 0.8
+        },
+        "id": "masters-ineligible"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "ineligible",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "masters-below",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 0.5,
+          "curriculum": 0.5,
+          "career": 0.5,
+          "technical": 0.5,
+          "experience": 0.5
+        },
+        "id": "masters-below"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "below_threshold",
+        "counts_toward_target": false,
+        "score": 50,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "masters-insufficient",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 1
+        },
+        "id": "masters-insufficient"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "insufficient_evidence",
+        "counts_toward_target": false,
+        "score": null,
+        "coverage": 30
+      }
+    },
+    {
+      "id": "masters-conditional",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open",
+        "eligibility": "unknown",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 0.8,
+          "curriculum": 0.8,
+          "career": 0.8,
+          "technical": 0.8,
+          "experience": 0.8
+        },
+        "id": "masters-conditional"
+      },
+      "expected": {
+        "delivery": "conditional",
+        "reason": "conditional_eligibility",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "masters-closed",
+      "input": {
+        "schema_version": 2,
+        "type": "masters",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "closed",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "academic": 0.8,
+          "curriculum": 0.8,
+          "career": 0.8,
+          "technical": 0.8,
+          "experience": 0.8
+        },
+        "id": "masters-closed"
+      },
+      "expected": {
+        "delivery": "reference",
+        "reason": "closed_intake",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "masters-search-only",
+      "input": {
+        "schema_version": 2,
+        "id": "masters-search-only",
+        "type": "masters",
+        "mode": "search_only",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "open"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "verified_relevant",
+        "counts_toward_target": false
+      }
+    },
+    {
+      "id": "supervisor-qualifying",
+      "input": {
+        "schema_version": 2,
+        "type": "supervisor",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "topic": 0.8,
+          "academic": 0.8,
+          "methods": 0.8,
+          "direction": 0.8,
+          "experience": 0.8
+        },
+        "model": "phd",
+        "id": "supervisor-qualifying"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "qualifying",
+        "counts_toward_target": true,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "supervisor-unverified",
+      "input": {
+        "schema_version": 2,
+        "type": "supervisor",
+        "mode": "candidate_assessment",
+        "verified": false,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "topic": 0.8,
+          "academic": 0.8,
+          "methods": 0.8,
+          "direction": 0.8,
+          "experience": 0.8
+        },
+        "model": "phd",
+        "id": "supervisor-unverified"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "unverified",
+        "counts_toward_target": false
+      }
+    },
+    {
+      "id": "supervisor-ineligible",
+      "input": {
+        "schema_version": 2,
+        "type": "supervisor",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "eligibility": "ineligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "topic": 0.8,
+          "academic": 0.8,
+          "methods": 0.8,
+          "direction": 0.8,
+          "experience": 0.8
+        },
+        "model": "phd",
+        "id": "supervisor-ineligible"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "ineligible",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "supervisor-below",
+      "input": {
+        "schema_version": 2,
+        "type": "supervisor",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "topic": 0.5,
+          "academic": 0.5,
+          "methods": 0.5,
+          "direction": 0.5,
+          "experience": 0.5
+        },
+        "model": "phd",
+        "id": "supervisor-below"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "below_threshold",
+        "counts_toward_target": false,
+        "score": 50,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "supervisor-insufficient",
+      "input": {
+        "schema_version": 2,
+        "type": "supervisor",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "topic": 1
+        },
+        "model": "phd",
+        "id": "supervisor-insufficient"
+      },
+      "expected": {
+        "delivery": "excluded",
+        "reason": "insufficient_evidence",
+        "counts_toward_target": false,
+        "score": null,
+        "coverage": 40
+      }
+    },
+    {
+      "id": "supervisor-do-not-contact",
+      "input": {
+        "schema_version": 2,
+        "type": "supervisor",
+        "mode": "candidate_assessment",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "eligibility": "eligible",
+        "candidate_evidence": "fictional-reviewed-profile",
+        "evidence": {
+          "topic": 0.8,
+          "academic": 0.8,
+          "methods": 0.8,
+          "direction": 0.8,
+          "experience": 0.8
+        },
+        "model": "phd",
+        "do_not_contact": true,
+        "id": "supervisor-do-not-contact"
+      },
+      "expected": {
+        "delivery": "reference",
+        "reason": "non_actionable_reference",
+        "counts_toward_target": false,
+        "score": 80,
+        "coverage": 100
+      }
+    },
+    {
+      "id": "supervisor-search-only",
+      "input": {
+        "schema_version": 2,
+        "id": "supervisor-search-only",
+        "type": "supervisor",
+        "mode": "search_only",
+        "verified": true,
+        "hard_filters_met": true,
+        "relevant": true,
+        "availability": "current",
+        "model": "phd"
+      },
+      "expected": {
+        "delivery": "shortlist",
+        "reason": "verified_relevant",
+        "counts_toward_target": true
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "electrolyzer-cfd",
+      "title": "Fictional electrolyzer project",
+      "text": "Alkaline electrolyzer manifold computational fluid dynamics CFD shunt currents pressure drop fluid flow optimization."
+    },
+    {
+      "id": "electrolyzer-experiments",
+      "title": "Fictional electrochemistry project",
+      "text": "Alkaline electrolyzer electrochemical experiments electrode catalyst degradation and hydrogen production cell performance."
+    },
+    {
+      "id": "wind-cfd",
+      "title": "Fictional wind project",
+      "text": "Wind turbine aerodynamics computational fluid dynamics CFD turbulence rotor wake and offshore wind energy."
+    },
+    {
+      "id": "bioinformatics",
+      "title": "Fictional genomics programme",
+      "text": "Genomic sequencing plant biodiversity bioinformatics molecular biology and gene expression data."
+    },
+    {
+      "id": "ml-health",
+      "title": "Fictional healthcare research",
+      "text": "Machine learning clinical healthcare prediction patient outcomes and medical imaging classification."
+    },
+    {
+      "id": "medieval",
+      "title": "Fictional history programme",
+      "text": "Medieval manuscripts literary history archives medieval paleography language and cultural heritage."
+    },
+    {
+      "id": "scholarship",
+      "title": "Fictional tuition award",
+      "text": "Master scholarship tuition waiver financial aid funding award and tuition eligibility application."
+    },
+    {
+      "id": "robotics",
+      "title": "Fictional robotics programme",
+      "text": "Industrial robotics control systems robot manipulation trajectory planning and autonomous navigation."
+    },
+    {
+      "id": "battery",
+      "title": "Fictional battery research",
+      "text": "Battery thermal management heat transfer CFD electrochemical storage cooling and numerical simulation."
+    },
+    {
+      "id": "language",
+      "title": "Fictional language requirement",
+      "text": "English language admission requirement IELTS TOEFL proficiency test certificate and valid scores."
+    }
+  ],
+  "retrieval_queries": [
+    {
+      "id": "q1",
+      "query": "alkaline electrolyzer CFD manifold",
+      "relevant": [
+        "electrolyzer-cfd",
+        "electrolyzer-experiments"
+      ]
+    },
+    {
+      "id": "q2",
+      "query": "wind turbine aerodynamics CFD",
+      "relevant": [
+        "wind-cfd"
+      ]
+    },
+    {
+      "id": "q3",
+      "query": "genomic sequencing plant biodiversity",
+      "relevant": [
+        "bioinformatics"
+      ]
+    },
+    {
+      "id": "q4",
+      "query": "master tuition scholarship waiver",
+      "relevant": [
+        "scholarship"
+      ]
+    },
+    {
+      "id": "q5",
+      "query": "clinical healthcare machine learning patient outcomes",
+      "relevant": [
+        "ml-health"
+      ]
+    },
+    {
+      "id": "q6",
+      "query": "robotics control trajectory planning",
+      "relevant": [
+        "robotics"
+      ]
+    },
+    {
+      "id": "q7",
+      "query": "CFD thermal heat transfer battery cooling",
+      "relevant": [
+        "battery"
+      ]
+    },
+    {
+      "id": "q8",
+      "query": "English admission IELTS TOEFL",
+      "relevant": [
+        "language"
+      ]
+    },
+    {
+      "id": "negative",
+      "query": "zzzzqqqxxxx",
+      "relevant": []
+    }
+  ]
+}
