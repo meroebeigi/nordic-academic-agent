@@ -251,3 +251,8 @@ The [local dashboard](dashboard/README.md) provides discovery sessions, a fictio
 ### Recurring opportunity monitoring and application tracking
 
 Academic Atlas now supports explicitly authorized public source monitoring, new unverified lead detection, local recurring worker ticks, persistent manual application statuses and 3/7/14/30-day deadline reminders. See the [private operation guide](dashboard/README.md#recurring-public-discovery-and-application-tracker). No live scheduler is installed, and public multi-user deployment remains out of scope.
+
+
+### Local research assistant and multi-pass evidence review
+
+Academic Atlas now connects the optional trusted local GGUF reasoning runtime to natural-language research planning, explicitly staged tool suggestions, private reasoning history, existing reviewed opportunity recommendations, and multi-pass citation-grounded evidence drafts. The model cannot execute tools, infer admissions eligibility or change a reviewed score. See [Research assistant setup](dashboard/README.md#research-assistant-local-llm-and-supervised-multi-pass-rag). Real-model and representative live evaluation remain pending.

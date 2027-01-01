@@ -15,6 +15,8 @@ import assessment
 import rag
 import live
 from monitor import Monitor
+from academic_assistant import Assistant
+from reasoning import LocalGGUF
 
 STATIC=Path(__file__).with_name("static")
 LIMIT=12_000_000
@@ -32,11 +34,12 @@ def bounded(value,n=250):
     return value.strip()
 
 class Workspace:
-    def __init__(self,path,edition):
+    def __init__(self,path,edition,model_factory=None):
         self.root=rag.external(path)
         self.root.mkdir(parents=True,exist_ok=True)
         self.edition=edition
         self.monitor=Monitor(self.path("monitor.sqlite3"),edition)
+        self.assistant=Assistant(self,model_factory)
         for name in ("sessions","indexes","artifacts"):
             self.path(name).mkdir(exist_ok=True)
     def path(self,*parts):
@@ -188,6 +191,14 @@ class Workspace:
             return file
     def act(self,data):
         action=data.get("action")
+        if action=="assistant_info":return self.assistant.refresh_info(opaque(data["session"]))
+        if action=="assistant_plan":return self.assistant.plan(opaque(data["session"]),data)
+        if action=="assistant_stage":return self.assistant.stage(opaque(data["session"]),data)
+        if action=="assistant_assess":return self.assistant.assess(opaque(data["session"]),data)
+        if action=="assistant_read":
+            sid=opaque(data["session"])
+            with self.session(sid):pass
+            return self.assistant.read(sid,opaque(data["id"]))
         if action=="monitor_list":return self.monitor.list()
         if action=="monitor_result":return self.monitor.result(opaque(data["run"]))
         if action=="monitor_configure":
@@ -299,10 +310,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace",required=True);parser.add_argument("--port",type=int,default=8765)
     parser.add_argument("--tick",action="store_true",help="Run at most one due explicitly enabled public monitor, then exit")
+    parser.add_argument("--model",help="Trusted local GGUF file; never downloaded or selected from HTTP requests")
+    parser.add_argument("--context",type=int,default=8192);parser.add_argument("--max-tokens",type=int,default=1800)
     args=parser.parse_args()
     if not 1024<=args.port<=65535:parser.error("choose a local port 1024-65535")
     edition=json.loads((ROOT/"agent"/"edition.json").read_text(encoding="utf-8"))["edition"]
-    workspace=Workspace(args.workspace,edition)
+    workspace=Workspace(args.workspace,edition,model_factory=(lambda:LocalGGUF(args.model,args.context,args.max_tokens)) if args.model and not args.tick else None)
     if args.tick:
         result=workspace.monitor.run()
         print("Due monitoring run completed." if result else "No due monitoring job.")
