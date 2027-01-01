@@ -221,3 +221,8 @@ The new [version-3 reporting engine](tools/academic-discovery/REPORTING.md) buil
 ### Local academic knowledge retrieval (RAG foundation)
 
 [Academic evidence retrieval](tools/academic-rag/README.md) provides private candidate and separate academic indexes, PDF/DOCX/text ingestion, citation-preserving chunking, SQLite vector storage and hybrid retrieval, plus optional offline neural embeddings. It produces unreviewed evidence packs for the four discovery workflows; live source verification, assessment and human review remain mandatory. No LLM generator is invoked by this retrieval module.
+
+
+### Supervised agent orchestration
+
+The [executable local controller](agent/ORCHESTRATION.md) adds persistent private checkpoint history, optimistic revisions, explicit target selection, artifact-bound review gates, and approved retrieval/report execution. It supports all four discovery workflows, recovery inspection and complete-baseline protection. It does not invoke a live LLM, perform web research or send/submit applications.
