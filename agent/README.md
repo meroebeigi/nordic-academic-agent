@@ -14,7 +14,8 @@ Nordic edition. Search Denmark, Sweden, Norway, Finland and Iceland by default; 
 
 - Migrated: complete skill and workflow copies, institutional references, Python scoring, processing and tracker, demo files, regression tests and CI.
 - Implemented: deterministic compatibility/priority policy and private assessment schema (all four discovery types), plus provider-neutral workflow stage gates in `stage_gate.py`.
-- Next: batch-level shortlist/export reconciliation, persistent private checkpoints, executable agent orchestration, live model/search adapters and integration tests. Choose a runtime/provider explicitly before adding dependencies.
+- Implemented: version-3 batch reporting and local academic evidence retrieval with private indexes and cited evidence packs; see [RAG foundation](../tools/academic-rag/README.md).
+- Next: persistent workflow checkpoints, executable agent orchestration, supervised reasoning/generation, live search adapters and integration tests. Choose a runtime/provider explicitly before adding dependencies.
 
 Do not represent the repository as an independently running agent until these runtime components have been delivered.
 
