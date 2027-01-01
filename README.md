@@ -12,7 +12,7 @@ The project grew out of [Apply to Scandinavia](https://t.me/applytoscandinavian)
 
 ## Agent edition
 
-This public repository contains the complete academic agent development workspace: the skills and workflow copies, references, examples, Python processing and regression tests migrated from [academic-skills](https://github.com/meroebeigi/academic-skills). The public skills collection is the portable instruction library; this repository owns the implementation and automation. See [agent instructions](AGENTS.md) and [agent architecture](agent/README.md). Live autonomous execution, model integrations and scheduling are not implemented by migration alone. Existing Python tools perform offline processing and testing.
+This public repository contains the complete academic agent development workspace: the skills and workflow copies, references, examples, Python processing and regression tests migrated from [academic-skills](https://github.com/meroebeigi/academic-skills). The public skills collection is the portable instruction library; this repository owns the implementation and automation. See [agent instructions](AGENTS.md) and [agent architecture](agent/README.md). The skills and workflows are synchronized from the corresponding branch of the public instruction library. Live autonomous execution, model integrations and scheduling are not implemented by synchronization alone. Existing Python tools perform offline processing and testing.
 
 ## Editions
 
@@ -20,6 +20,10 @@ This public repository contains the complete academic agent development workspac
 | --- | --- |
 | [main](https://github.com/meroebeigi/nordic-academic-agent/tree/main) | General edition; each skill defines its supported geographic scope. |
 | [nordic-academic-skills](https://github.com/meroebeigi/nordic-academic-agent/tree/nordic-academic-skills) | Nordic edition, with regional institutional sources and guidance. |
+
+## Upstream synchronization
+
+The `skills/` and `workflows/` instructions match [academic-skills @ nordic-academic-skills](https://github.com/meroebeigi/academic-skills/tree/b9678f339d463334c920eca08d408b7bfdb734af). The agent repository additionally retains its existing Python scoring scripts, tests, tooling and demos. Updated skill and workflow specifications do not by themselves implement new automation or guarantee the current Python schemas cover all new outputs.
 
 ## How the project works
 
@@ -35,31 +39,35 @@ Each standalone skill performs one clearly defined academic task. Workflows conn
 
 ## Skills
 
-### Discovery
-
-| Skill | What it does | Status |
-| --- | --- | --- |
-| [Find master's programmes](skills/discovery/find-masters-programs/SKILL.md) | Finds relevant full-time, on-campus programmes; assesses published admission requirements, fees, deadlines, and scholarships; exports a sourced Excel workbook. | Available |
-| [Find academic supervisors](skills/discovery/find-academic-supervisors/SKILL.md) | Identifies active researchers with evidence-based research fit and verified professional contact details; exports an Excel shortlist. | Available |
-| [Find PhD positions](skills/discovery/find-phd-positions/SKILL.md) | Finds advertised, active PhD projects across the five Nordic countries (all five by default, or a selected subset); optionally evaluates a candidate's eligibility and fit; defines Excel and CSV reporting. | Available |
-| [Find postdoc positions](skills/discovery/find-postdoc-positions/SKILL.md) | Finds verified postdoctoral and primarily research-focused PhD-required appointments across the five Nordic countries (all five by default, or a selected subset); optionally evaluates eligibility and research fit. | Available |
-
-All four discovery skills support search-only mode; the candidate's personal eligibility and fit are assessed only with supplied evidence. Each skill retains its own search depth and eligibility policy. PhD and postdoctoral discovery are intentionally separate. PhD recruitment focuses on educational eligibility, research preparation, and doctoral potential; postdoctoral recruitment requires a different assessment of doctoral status, research outputs, expertise, and role-specific responsibilities.
-
-### Applications
-
-| Skill | What it does |
+| Skill | What it delivers |
 | --- | --- |
-| [Create and tailor an academic CV](skills/applications/tailor-resume/SKILL.md) | Creates a master academic CV or tailors a separate version for a master's, PhD, postdoc, or research application; defaults to editable Word and PDF. |
-| [Write an academic motivation letter](skills/applications/write-motivation-letter/SKILL.md) | Collects genuine applicant motivation and drafts a target-specific letter or statement using verified experience and official requirements. |
+| [find-phd-positions](skills/discovery/find-phd-positions/SKILL.md) | Verified advertised PhD projects, researcher vacancies and open cohort calls; Excel and CSV |
+| [find-postdoc-positions](skills/discovery/find-postdoc-positions/SKILL.md) | Verified postdoc and equivalent PhD-required research roles; match and priority scores; Excel and CSV |
+| [find-masters-programs](skills/discovery/find-masters-programs/SKILL.md) | Master's programmes, general/detailed assessment, eligibility, costs and scholarships; Excel and CSV |
+| [find-academic-supervisors](skills/discovery/find-academic-supervisors/SKILL.md) | Verified potential PhD supervisors and postdoctoral hosts; role-specific compatibility, priority and relationship tracking; Excel and CSV |
+| [tailor-resume](skills/applications/tailor-resume/SKILL.md) | Create, improve or tailor academic CVs; Word and PDF plus separate assessment, skills gaps, change log and development roadmap |
+| [write-motivation-letter](skills/applications/write-motivation-letter/SKILL.md) | Target-specific motivation letters; interview, approved scientific narrative, weighted quality and separate source/assessment report |
+| [draft-phd-supervisor-emails](skills/outreach/draft-phd-supervisor-emails/SKILL.md) | Personalized supervisor outreach drafts; Word |
 
-### Outreach
+Discovery supports search-only (no CV required) and candidate assessment (evidence required). Master's discovery additionally offers general or detailed academic assessment. The PhD and postdoc finders target 50 verified relevant vacancies in search-only mode or 50 confirmed eligible qualifying matches in assessment mode. Both retain qualifying results beyond target and report justified shortfalls. Postdoc discovery also reports verified conditional eligibility separately and uses a research-first application priority score. Master's discovery investigates every relevant recognized institution without a numerical cap; it reports verified conditional opportunities separately and uses independent admission, compatibility, priority and scholarship assessments. Supervisor discovery covers both PhD supervision and postdoctoral hosting, even without advertised recruitment; it offers focused or comprehensive research, separate compatibility models, and a private user-controlled tracker. A skill never needs to run the full workflow.
 
-| Skill | What it does |
+## Planned standalone writing skills
+
+- `write-statement-of-purpose` — planned, not implemented.
+- `write-academic-cover-letter` — planned, not implemented.
+
+Identify the actual required document by the institution's prompt. Use the motivation-letter skill only for true motivation letters; when an SOP or academic cover letter is required and its separate skill is unavailable, the letter stage is blocked, not replaced by a motivation letter. Continue verified discovery and selected CV preparation; explain pending documents and do not claim readiness.
+
+## Search targets
+
+| Discovery | Default |
 | --- | --- |
-| [Draft PhD supervisor emails](skills/outreach/draft-phd-supervisor-emails/SKILL.md) | Drafts personalized initial emails and, where appropriate, a single unanswered-email follow-up, with verification notes in a Word document. |
+| PhD | 50 verified relevant vacancies (search-only) or 50 qualifying eligible matches (assessment) |
+| Postdoc | 50 verified relevant vacancies (search-only) or 50 confirmed qualifying matches (assessment); conditional opportunities separate |
+| Master's | Comprehensive search of all relevant recognized institutions, no numerical maximum |
+| Supervisors | Comprehensive by default (no cap); optional focused search targets 50 distinct qualifying researchers total |
 
-See the [standalone skill index](skills/README.md) for all currently available skill folders.
+For PhD and postdoc, finish the batch and include all qualifying matches found, even above target. Focused supervisor searches also retain qualifying surplus; comprehensive supervisor searches cover all relevant inventoried institutions without a cap. Search all selected countries; document limits and shortfalls.
 
 ## Search sources
 
@@ -67,7 +75,7 @@ All four discovery skills use a named [Nordic higher education institution inven
 
 The [official institution website and vacancy portal directory](skills/discovery/find-phd-positions/references/nordic-institution-portals.md) provides 183 named website entry points, 165 identified recruitment routes, and 18 entries whose stable portal is unresolved. The matching [CSV](skills/discovery/find-phd-positions/references/nordic-institution-portals.csv) supplies structured source, route type, date and fallback-query fields for future automation. It is an evidence-based routing snapshot, not an assertion that every link is accessible or a current vacancy exists; verify the original employer posting.
 
-The regional search scope is Denmark, Sweden, Norway, Finland and Iceland. All five are included by default; users may narrow the search to any subset. Use the general main branch for countries outside this region. The inherited search sources below remain available during the initial branch setup. We will adapt each discovery skill to use appropriate official national and institutional sources for the selected Nordic countries, while preserving the original evidence and verification requirements. Consult the individual skill instructions for the current implementation status.
+The regional search scope is Denmark, Sweden, Norway, Finland and Iceland. All five are included by default; users may narrow the search to any subset. Use the general main branch for countries outside this region. Consult the corresponding Nordic institution inventories, official portal lists, and funding references in each discovery skill.
 
 | Research task | Starting sources |
 | --- | --- |
@@ -116,64 +124,22 @@ The CV skill also includes a reusable LaTeX academic CV template for applicants 
 
 [PDF preview](skills/applications/tailor-resume/assets/academic-cv.pdf) · [Editable LaTeX](skills/applications/tailor-resume/assets/academic-cv.tex) · [Required class file](skills/applications/tailor-resume/assets/cvhari.cls)
 
-When no official or applicant limit applies, motivation-letter body lengths default to 500–750 words for master's, 400–600 for PhD, and 500–700 for postdoc/research appointments. The skill asks for genuine applicant motivation before writing a finished letter.
+Follow the current motivation-letter skill for document routing, institution-specific limits, candidate interview, narrative approval, and separate assessment and verification reports.
 
 ## Copy-ready prompts
 
-### Find master's programmes
-
-```text
-Use $find-masters-programs with my CV and transcript. Search all five Nordic countries (or my selected subset: [countries]) for full-time, on-campus master's programmes in [fields] for [intake]. My language results are [test, scores, date or no test], my tuition budget is [amount/currency or no limit], and my ranking priorities are [priorities]. Verify official requirements, deadlines, fees and scholarships. Return a sourced Excel workbook and explain coverage limitations.
-```
-
-### Find academic supervisors
-
-```text
-Use $find-academic-supervisors with my CV. Find up to [number] potential PhD supervisors across all five Nordic countries (or my selected subset: [countries]) whose research aligns with [topics and methods]. Use [comprehensive or focused] research. Verify active appointments and relevant publications or projects. Return a sourced Excel shortlist with professional contact information where verified.
-```
-
-### Find PhD positions
-
-```text
-Use $find-phd-positions to search for advertised, active PhD projects across all five Nordic countries (or my selected subset: [countries]) on [research topics and methods]. My hard filters are [funding, location, start date, other requirements]. Use [stopping point or default]. Verify the official vacancy pages, deadlines, funding and requirements. Deduplicate results and report search coverage. If I supply my CV, assess eligibility, fit and evidence coverage separately. Deliver the relevant Excel and CSV outputs without contacting anyone or tailoring my CV.
-```
-
-### Find postdoc positions
-
-```text
-Use $find-postdoc-positions to search for postdoctoral and primarily research-focused PhD-required appointments across all five Nordic countries (or my selected subset: [countries]) on [research topics and methods]. My filters and target are [filters/target or default]. Verify official appointment requirements, application status, deadlines and funding. Return sourced Excel/CSV results and coverage. If I supply my CV, assess eligibility and fit with separate evidence coverage. Do not contact anyone.
-```
-
-### Create and tailor an academic CV
-
-```text
-Use $tailor-resume with my CV or academic notes and the official posting [URL or attachment]. Follow [page limit, language, file format or template]. Map important criteria to verified experience, tailor each relevant section, preserve my master CV, and flag material gaps separately.
-```
-
-### Write an academic motivation letter
-
-```text
-Use $write-motivation-letter with my CV and the official application instructions [URL or attachment]. I am applying to [programme or position]. My reasons are [motivations], and my goal is [academic or research goal]. Answer the required questions within [word limit], ground claims in my evidence, and return a complete letter for my review.
-```
-
-### Draft PhD supervisor emails
-
-```text
-Use $draft-phd-supervisor-emails with my CV and supervisor shortlist. Draft for [selected researchers or all verified researchers]. My research interests are [topics], my inquiry is [question], and my signature is [signature]. Verify each recipient's appointment and related research. Return personalized initial drafts and, if requested, conditional follow-up drafts in Word, with source notes outside each email.
-```
+See the [current skill usage guide](skills/README.md) for updated inputs, examples and supported modes. Use the [workflow guide](workflows/README.md) for multi-stage requests.
 
 ## Workflows
 
-The four independent workflows connect validated standalone skills with private structured handoffs. Discovery can start without a CV; preparing documents requires relevant applicant evidence and explicit selection of opportunities or recipients.
-
-| Workflow | Current use |
+| Workflow | What happens |
 | --- | --- |
-| [Master's programmes and application documents](workflows/find-masters-and-prepare-application/SKILL.md) | Discover and verify programmes, then prepare a separate academic CV and motivation letter for applicant-selected programmes. |
-| [Academic supervisors and outreach drafts](workflows/academic-application-workflow/SKILL.md) | Discover researchers, then prepare initial and appropriate conditional follow-up drafts for selected recipients. |
-| [PhD vacancies and application documents](workflows/find-positions-and-tailor-cv/SKILL.md) | Verify advertised doctoral vacancies, assess fit if evidence is supplied, and prepare tailored CVs and motivation letters for selected roles. |
-| [Postdoc vacancies and application documents](workflows/find-postdocs-and-prepare-application/SKILL.md) | Verify research appointments, assess doctoral qualifications and fit if evidence is supplied, and prepare CVs and cover letters for selected roles. |
+| [PhD vacancy and application](workflows/find-positions-and-tailor-cv/SKILL.md) | Find or verify PhDs → applicant selects → tailor CV → route required document; motivation letter if applicable |
+| [Postdoc vacancy and application](workflows/find-postdocs-and-prepare-application/SKILL.md) | Find or verify postdocs → applicant selects → tailor CV → verify required letter type; cover-letter skill planned |
+| [Master's programme and application](workflows/find-masters-and-prepare-application/SKILL.md) | Find or verify programmes → applicant selects → tailor CV → route required document; motivation letter if applicable |
+| [Supervisor discovery and outreach](workflows/academic-application-workflow/SKILL.md) | Find supervisors/hosts → applicant selects verified PhD recipients → draft PhD outreach; postdoc hosts discovery only |
 
-See the [workflow index](workflows/README.md) and [private stage gates and handoff contract](workflows/HANDOFF.md). They preserve the original master CV, and no workflow sends messages or submits applications.
+See the [workflow handoff contract](workflows/HANDOFF.md) for stage gates, applicant selection, and pending document handling. No automatic messages or application submissions.
 
 ### Python toolkit and repeated discovery
 
