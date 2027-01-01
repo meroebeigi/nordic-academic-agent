@@ -1,0 +1,7 @@
+{
+  "id": "vacancy-demo",
+  "label": "Fictional clean energy research vacancy",
+  "kind": "vacancy",
+  "url": "https://example.org/fictional-vacancy",
+  "checked_on": "2025-01-01"
+}

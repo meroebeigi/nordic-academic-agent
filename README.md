@@ -216,3 +216,8 @@ A reuse license has yet to be selected.
 ### Batch discovery reporting
 
 The new [version-3 reporting engine](tools/academic-discovery/REPORTING.md) builds individual PhD, postdoc, master's and supervisor workbooks plus CSV tables from reviewed assessments. It separates conditional/reference rows, reconciles duplicate/excluded counts, supports optional private repeat comparisons, and preserves existing workflow boundaries. See the reporting guide for input examples and remaining contract gaps.
+
+
+### Local academic knowledge retrieval (RAG foundation)
+
+[Academic evidence retrieval](tools/academic-rag/README.md) provides private candidate and separate academic indexes, PDF/DOCX/text ingestion, citation-preserving chunking, SQLite vector storage and hybrid retrieval, plus optional offline neural embeddings. It produces unreviewed evidence packs for the four discovery workflows; live source verification, assessment and human review remain mandatory. No LLM generator is invoked by this retrieval module.
