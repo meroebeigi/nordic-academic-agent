@@ -14,4 +14,4 @@ General edition. Follow each discovery skill's supported country scope; request 
 
 ## Maintenance
 
-The public skill source is `meroebeigi/academic-skills`, using the corresponding branch. This private repository contains full copies for independent development; keep instruction changes deliberate and synchronized when they belong in both repositories. Run regression checks in README after changes.
+The public skill source is `meroebeigi/academic-skills`, using the corresponding branch. This public repository contains full copies for independent development; keep instruction changes deliberate and synchronized when they belong in both repositories. Run regression checks in README after changes.
