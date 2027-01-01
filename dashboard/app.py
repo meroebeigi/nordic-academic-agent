@@ -14,6 +14,7 @@ import reporting
 import assessment
 import rag
 import live
+from monitor import Monitor
 
 STATIC=Path(__file__).with_name("static")
 LIMIT=12_000_000
@@ -35,6 +36,7 @@ class Workspace:
         self.root=rag.external(path)
         self.root.mkdir(parents=True,exist_ok=True)
         self.edition=edition
+        self.monitor=Monitor(self.path("monitor.sqlite3"),edition)
         for name in ("sessions","indexes","artifacts"):
             self.path(name).mkdir(exist_ok=True)
     def path(self,*parts):
@@ -186,6 +188,22 @@ class Workspace:
             return file
     def act(self,data):
         action=data.get("action")
+        if action=="monitor_list":return self.monitor.list()
+        if action=="monitor_result":return self.monitor.result(opaque(data["run"]))
+        if action=="monitor_configure":
+            require(data.get("confirm"));return {"job":self.monitor.configure(data["brief"],data["requests"],data["interval_days"],data["scheduled"])}
+        if action=="monitor_enable":
+            require(data.get("confirm"));self.monitor.set_enabled(opaque(data["job"]),data["enabled"]);return self.monitor.list()
+        if action=="monitor_run":
+            require(data.get("confirm"));return {"run":self.monitor.run(opaque(data["job"]))}
+        if action=="monitor_recover":
+            require(data.get("confirm"));self.monitor.recover(opaque(data["job"]));return self.monitor.list()
+        if action=="tracking_list":
+            sid=opaque(data["session"]);return self.monitor.tracking(sid,self.view(sid)["rows"])
+        if action=="tracking_update":
+            require(data.get("confirm"));sid=opaque(data["session"]);v=self.view(sid)
+            if data["revision"]!=v["status"]["revision"]:raise ValueError("stale session revision")
+            self.monitor.track(sid,data["record"],data["stage"],v["rows"]);return self.monitor.tracking(sid,v["rows"])
         if action=="list":return {"sessions":self.sessions(),"profiles":self.profiles(),"edition":self.edition,"today":date.today().isoformat()}
         if action=="create_index":require(data.get("confirm"));return {"owner":self.create_index(data["corpus"])}
         if action=="ingest":return self.ingest(data)
@@ -280,10 +298,15 @@ def handler(workspace,token,port):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace",required=True);parser.add_argument("--port",type=int,default=8765)
+    parser.add_argument("--tick",action="store_true",help="Run at most one due explicitly enabled public monitor, then exit")
     args=parser.parse_args()
     if not 1024<=args.port<=65535:parser.error("choose a local port 1024-65535")
     edition=json.loads((ROOT/"agent"/"edition.json").read_text(encoding="utf-8"))["edition"]
     workspace=Workspace(args.workspace,edition)
+    if args.tick:
+        result=workspace.monitor.run()
+        print("Due monitoring run completed." if result else "No due monitoring job.")
+        return
     server=HTTPServer(("127.0.0.1",args.port),handler(workspace,secrets.token_urlsafe(32),args.port))
     print(f"Open http://127.0.0.1:{args.port} in your browser. Private local workspace; stop with Ctrl+C.",flush=True)
     try:server.serve_forever()

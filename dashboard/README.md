@@ -33,7 +33,7 @@ From Dashboard, choose **Open fictional demo**, or select any of the four discov
 
 For a real candidate assessment, create a candidate index and add authorized evidence first, then confirm a session with that index. The index revision is bound to the session brief. Changes invalidate comparable candidate retrieval; make a new session/brief with revised evidence rather than reusing a stale revision. Use the exact confirmed session scope and target when preparing a reviewed version-3 JSON snapshot with the existing discovery workflow. The import action attests review; it cannot independently verify official facts. Do not import scraped or unreviewed lead bundles as verified discoveries.
 
-The public source planner uses existing skill inventories, creates suggested manual and documented API routes, and can download a source plan. The dashboard does not execute external academic searches, local GGUF generation or automatic application writing; run those opt-in CLI steps using their own documented authorization and review process. The application review page attaches an already reviewed artifact, not a generated draft. The benchmark display is explicitly the recorded 1 Jan 2027 fixture run, not a dynamic real-world performance claim.
+The public source planner uses existing skill inventories, creates suggested manual and documented API routes, and can download a source plan. The Monitoring page can run explicitly approved public source connectors; it produces unverified leads only. The dashboard does not execute local GGUF generation or automatic application writing; run those opt-in CLI steps using their own documented authorization and review process. The application review page attaches an already reviewed artifact, not a generated draft. The benchmark display is explicitly the recorded 1 Jan 2027 fixture run, not a dynamic real-world performance claim.
 
 ## Security and integrity
 
@@ -55,4 +55,27 @@ Tests create fictional sessions for all four discovery workflows, then test scop
 
 ## Next
 
-Add guided deployment/operation, explicitly authorized local model and live-network smoke runs, independently reviewed evaluation cases, and a production architecture only after appropriate authentication, encryption, consent, data-retention and security review. Do not deploy the private local prototype publicly as-is.
+Continue with explicitly authorized local model and live-network smoke runs, visual testing, independently reviewed evaluation cases, and production architecture only after appropriate authentication, encryption, consent, data-retention and security review. Do not deploy the private local prototype publicly as-is.
+
+## Recurring public discovery and application tracker
+
+Open **Monitoring** to prepare a separate public research brief, choose up to three permitted official HTML/feed or documented Crossref/OpenAlex routes, and explicitly approve the exact configuration. Do not copy candidate names, CV content, private identifiers or confidential research into public queries. The monitor stores the approved source plan and request settings in the private SQLite workspace; it does not read candidate indexes. Publication results are leads, not available supervisor or vacancy records. Major platform search remains manual.
+
+- **Run now** performs a bounded request through the existing connector. Results retain source attempts and observation provenance. No results are automatically verified or imported into discovery sessions.
+- New lead counts refer to first observation of each canonical connector ID within that monitoring job; absence never proves closure. Review official sources, then prepare a reviewed snapshot using the existing handoff workflow.
+- Enable daily, weekly, fortnightly or 30-day cadence; a paused job can still be manually run after confirmation. The UI shows the next due timestamp in UTC. No process or recurring task is installed automatically.
+- Run a private scheduled worker with the same project checkout, Python environment, and workspace:
+
+```bash
+python dashboard/app.py --workspace /private/academic-atlas --tick
+```
+
+Each invocation claims at most one enabled due job. Configure a local operating-system scheduled task to invoke it regularly (e.g. hourly), using an absolute script path, private workspace, and authorized account; do not use public CI or upload this workspace. The next due time advances from the run start; missed intervals do not generate catch-up bursts. A SQLite claim prevents two workers executing the same job. Failed runs, entirely inaccessible routes, and explicitly recovered interrupted jobs pause monitoring. Inspect the result, stop any earlier process before recovery and only re-enable after review. Stop the OS schedule or pause jobs to cease recurring requests. An already-running request is not cancelled by pausing.
+
+**Application tracker** shows currently delivered, non-reference records with manually recorded application status and deadline alerts (3, 7, 14 and 30 days). Unknown dates stay unknown and past dates are labelled; date alerts use UTC. Status history persists in the private database and never changes the orchestration approval or submission stage. No email, reminders to external services, automatic submissions or applications are sent.
+
+## Operational and deployment boundary
+
+Local operation remains the supported deployment. The public GitHub repository contains only code and fictional examples; the private dashboard is not an authenticated multi-user SaaS. Use OS access controls, protected/encrypted local storage, backups and a dedicated trusted operator account. The same-origin launch token protects against ordinary cross-origin requests, not another local user. Network requests can block the single-threaded local interface until their bounded connector work finishes. DNS validation is not a hardened public SSRF defense; do not expose this service. A public deployment requires independently reviewed authentication, tenant isolation, consent and deletion, encrypted storage, network egress controls and rate limits. A public portfolio can use the fictional local demo or sanitized screen recording; never publish the private workspace. Actual external endpoint and browser visual smoke testing remain outstanding.
+
+Tests now include mocked monitored routes, due-time behavior, repeated lead detection, explicit permission, paused jobs, inaccessible sources, failure recovery, persisted manual statuses, deadline alerts and session isolation. No scheduled task or live network smoke test is activated by CI.
