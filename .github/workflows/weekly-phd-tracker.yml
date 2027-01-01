@@ -50,5 +50,8 @@ jobs:
       - name: Run local reasoning validation tests (scripted model)
         working-directory: agent
         run: python -m unittest test_reasoning -v
+      - name: Run discovery connector tests (mocked network)
+        working-directory: tools/academic-live
+        run: python -m unittest -v
       - name: Run tests and verify the published report
         run: python -m unittest -v

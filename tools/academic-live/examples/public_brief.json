@@ -1,0 +1,19 @@
+{
+  "type": "phd",
+  "countries": [
+    "Denmark",
+    "Sweden"
+  ],
+  "public_topics": [
+    "alkaline electrolyzers",
+    "computational fluid dynamics"
+  ],
+  "include_publications": true,
+  "institutions": [
+    {
+      "country": "Denmark",
+      "name": "Aarhus University",
+      "url": "https://www.au.dk/om/stillinger/"
+    }
+  ]
+}

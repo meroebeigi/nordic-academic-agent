@@ -17,7 +17,8 @@ Nordic edition. Search Denmark, Sweden, Norway, Finland and Iceland by default; 
 - Implemented: version-3 batch reporting and local academic evidence retrieval with private indexes and cited evidence packs; see [RAG foundation](../tools/academic-rag/README.md).
 - Implemented: [supervised local orchestration](ORCHESTRATION.md), private revisioned SQLite checkpoints, allowlisted tool proposals and human approval, target review artifacts and safe baseline promotion.
 - Implemented: [local LLM reasoning adapter](REASONING.md), validated research plans, citation checks and session-bound proposal staging. Optional in-process GGUF backend; actual model deployment/quality testing remains pending.
-- Next: live academic search adapters and full end-to-end evaluation with a provisioned model.
+- Implemented: [bounded live public discovery adapters](../tools/academic-live/README.md) and source plan, unverified lead ledger and reviewed public RAG handoff.
+- Next: authorized live-network smoke testing and full end-to-end evaluation with a provisioned model.
 
 Do not represent the repository as an independently running agent until these runtime components have been delivered.
 
