@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "type": "phd",
+  "mode": "search_only",
+  "verified_on": "2027-01-01",
+  "complete": true,
+  "target": 1,
+  "scope": {
+    "countries": [
+      "Denmark"
+    ],
+    "topics": [
+      "energy"
+    ],
+    "mode": "search_only"
+  },
+  "records": [
+    {
+      "id": "fictional-example-1",
+      "type": "phd",
+      "title": "Fictional clean energy research vacancy",
+      "institution": "Example University",
+      "country": "Denmark",
+      "official_url": "https://example.org/vacancy",
+      "verified_on": "2027-01-01",
+      "status": "open",
+      "sources": [
+        "https://example.org/vacancy"
+      ],
+      "deadline": "2027-01-31",
+      "assessments": [
+        {
+          "schema_version": 2,
+          "id": "fictional-example-1",
+          "type": "phd",
+          "mode": "search_only",
+          "verified": true,
+          "hard_filters_met": true,
+          "relevant": true,
+          "availability": "open"
+        }
+      ]
+    }
+  ],
+  "institution_coverage": [
+    {
+      "country": "Denmark",
+      "name": "Example University",
+      "url": "https://example.org",
+      "status": "searched",
+      "checked_on": "2027-01-01"
+    }
+  ],
+  "search_coverage": [
+    {
+      "country": "Denmark",
+      "name": "Example vacancy portal",
+      "url": "https://example.org/vacancy",
+      "status": "searched",
+      "checked_on": "2027-01-01"
+    }
+  ]
+}
