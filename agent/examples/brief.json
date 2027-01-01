@@ -1,0 +1,14 @@
+{
+  "type": "phd",
+  "mode": "search_only",
+  "scope": {
+    "countries": [
+      "Denmark"
+    ],
+    "topics": [
+      "energy"
+    ],
+    "mode": "search_only"
+  },
+  "target": 1
+}

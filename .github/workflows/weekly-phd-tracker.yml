@@ -44,5 +44,8 @@ jobs:
       - name: Run offline academic retrieval and privacy tests
         working-directory: tools/academic-rag
         run: python -m unittest -v
+      - name: Run supervised orchestration integration tests
+        working-directory: agent
+        run: python -m unittest test_orchestrator -v
       - name: Run tests and verify the published report
         run: python -m unittest -v
